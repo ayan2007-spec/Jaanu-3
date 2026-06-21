@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For Hana</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0f;
+color:white;
+overflow:hidden;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+color:pink;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* WELCOME */
+#welcome{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:radial-gradient(circle,#111,#000);
+}
+
+.card{
+width:90%;
+max-width:420px;
+padding:20px;
+border-radius:20px;
+border:1px solid #ff7aa2;
+background:rgba(255,255,255,0.03);
+}
+
+button{
+width:100%;
+padding:12px;
+margin:6px 0;
+border:none;
+border-radius:10px;
+background:#ff7aa2;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* hidden secret */
+#secretBtn{
+display:none;
+opacity:0;
+transition:0.8s;
+background:#a3ffcc;
+color:black;
+}
+
+/* popup */
+#popup{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.9);
+text-align:center;
+padding:20px;
+z-index:999;
+}
+
+#popupBox{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+max-width:320px;
+}
+
+/* LOVE POPUP */
+#lovePopup{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#000,#111);
+text-align:center;
+padding:25px;
+z-index:1000;
+}
+
+#loveCard{
+max-width:500px;
+}
+
+/* MAIN */
+#main{
+display:none;
+height:100vh;
+overflow:hidden;
+}
+
+#container{
+height:100vh;
+overflow-y:scroll;
+scroll-snap-type:y mandatory;
+}
+
+.page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+scroll-snap-align:start;
+background:#0b0b0f;
+}
+
+/* special cards */
+.special{
+background:linear-gradient(135deg,#3a2a00,#000);
+color:gold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<script>
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+<!-- WELCOME -->
+<div id="welcome">
+<div class="card">
+
+<h3>💖 For Hana's Eyes Only 💖</h3>
+<p>What is Ayan's favorite thing?</p>
+
+<button onclick="wrong('sports')">🏆 Sports</button>
+<button onclick="wrong('sleep')">😴 Sleep</button>
+<button onclick="wrong('food')">🍕 Food</button>
+<button onclick="wrong('gym')">💪 Gym</button>
+
+<button id="secretBtn" onclick="openLove()">💖 Obviously it's you, pagal</button>
+
+</div>
+</div>
+
+<!-- POPUP -->
+<div id="popup"><div id="popupBox"></div></div>
+
+<!-- LOVE POPUP -->
+<div id="lovePopup">
+<div id="loveCard">
+<h2>I LOVEEE YOU JAANU ❤️</h2>
+<p>
+Four years couldn't separate what Allah had written.<br><br>
+Thank you for staying loyal.<br>
+Thank you for coming back.<br>
+Thank you for being beautiful, talented, hardworking, and devoted to your deen.<br><br>
+You are my sweetheart, my darling, my Hana.<br><br>
+— Ayan ❤️
+</p>
+
+<button onclick="goMain()">✨ Open My Heart ✨</button>
+</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+<div id="container"></div>
+</div>
+
+<script>
+
+let clicked=0;
+
+/* WRONG ANSWERS */
+function wrong(type){
+
+let msg={
+sports:"I love sports… but not more than you 😭",
+sleep:"Sleep is tempting… but you win 💖",
+food:"Food is nice… but you're better 😌",
+gym:"Gym?? 💀 nahh"
+}[type];
+
+let popup=document.getElementById("popup");
+document.getElementById("popupBox").innerText=msg;
+popup.style.display="flex";
+
+popup.onclick=()=>popup.style.display="none";
+
+clicked++;
+if(clicked>=4){
+document.getElementById("secretBtn").style.display="block";
+}
+}
+
+/* OPEN LOVE POPUP */
+function openLove(){
+document.getElementById("lovePopup").style.display="flex";
+}
+
+/* MAIN PAGE */
+function goMain(){
+
+document.getElementById("lovePopup").style.display="none";
+document.getElementById("welcome").style.display="none";
+document.getElementById("main").style.display="block";
+
+generatePages();
+}
+
+/* 100 reasons */
+let reasons=[
+"Because you came back after 4 years 💖",
+"Because your loyalty never faded",
+"Because your art is beautiful 🎨",
+"Because your writing is emotional ✍️",
+"Because your deen is strong 🤍",
+"Because you stayed true to yourself",
+"Because you make me smile even when I'm annoyed 😭",
+"Because you're cute when you're stubborn",
+"Because Allah brought us back together",
+"Because you're my jaanu, my sweetheart",
+"Because I feel peace with you"
+];
+
+for(let i=0;i<89;i++){
+reasons.push("Because I love everything about you 💖");
+}
+
+/* GENERATE */
+function generatePages(){
+
+let c=document.getElementById("container");
+
+reasons.forEach((t,i)=>{
+
+let div=document.createElement("div");
+div.className="page";
+
+if(i===99){
+div.classList.add("special");
+div.innerHTML=`
+<h2>🌹 Final Card (#100)</h2>
+<p>
+My Dearest Hana,<br><br>
+Four years passed.<br>
+People changed.<br>
+Life changed.<br><br>
+But somehow Allah brought us back together.<br><br>
+Thank you for staying loyal.<br>
+Thank you for choosing me again.<br>
+Thank you for being my sweetheart, my darling, my jaanu.<br><br>
+I love you more than these 100 reasons can ever explain ❤️
+</p>
+`;
+}
+else{
+div.innerText=t;
+}
+
+c.appendChild(div);
+});
+
+}
+
+</script>
+
+</body>
+</html>
